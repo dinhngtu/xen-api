@@ -103,6 +103,8 @@ let prototyped_of_field = function
       Some "24.37.0"
   | "VIF", "trunks" ->
       Some "26.1.19-next"
+  | "VIF", "ipv4_dns" ->
+      Some "26.1.21-next"
   | "host", "timezone" ->
       Some "26.0.0"
   | "host", "ntp_custom_servers" ->

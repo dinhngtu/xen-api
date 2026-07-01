@@ -2861,9 +2861,17 @@ let vif_configure_ipv4 _printer rpc session_id params =
   in
   let address = Listext.assoc_default "address" params "" in
   let gateway = Listext.assoc_default "gateway" params "" in
+  let dns =
+    match Listext.assoc_default "dns" params "" with
+    | "" ->
+        []
+    | dns ->
+        String.split_on_char ',' dns
+  in
   if mode = `Static && address = "" then
     failwith "Required parameter not found: address" ;
   Client.VIF.configure_ipv4 ~rpc ~session_id ~self:vif ~mode ~address ~gateway
+    ~dns
 
 let vif_configure_ipv6 _printer rpc session_id params =
   let vif =
